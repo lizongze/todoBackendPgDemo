@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # 替换成您的本地 PG 配置
+    url: jdbc:postgresql://localhost:5432/todo_db
+    username: postgres
+    password: postgres_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # PG 版不需要分表，直接开启自动更新表结构，免去手写建表SQL的麻烦
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
